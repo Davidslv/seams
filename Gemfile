@@ -16,7 +16,7 @@ group :development, :test do
   gem "rubocop-rails", "~> 2.38", require: false
   gem "rubocop-rspec", "~> 3.11", require: false
   gem "rubycritic", "~> 5.0", require: false
-  gem "simplecov", "~> 1.3", require: false
+  gem "simplecov", "~> 1.3.3", require: false
   gem "yard", "~> 0.9", require: false
 end
 

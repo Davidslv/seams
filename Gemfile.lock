@@ -360,8 +360,7 @@ GEM
       virtus (~> 2.0)
     securerandom (0.4.1)
     sexp_processor (4.17.6)
-    simplecov (1.4.0)
-      prism (>= 1.5, < 3)
+    simplecov (1.3.3)
     sqlite3 (2.12.0-aarch64-linux-gnu)
     sqlite3 (2.12.0-aarch64-linux-musl)
     sqlite3 (2.12.0-arm-linux-gnu)
@@ -416,7 +415,7 @@ DEPENDENCIES
   rubocop-rspec (~> 3.11)
   rubycritic (~> 5.0)
   seams!
-  simplecov (~> 1.3)
+  simplecov (~> 1.3.3)
   sqlite3 (~> 2.10)
   yard (~> 0.9)
 
