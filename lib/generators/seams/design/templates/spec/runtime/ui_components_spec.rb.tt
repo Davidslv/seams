@@ -40,7 +40,13 @@ RSpec.describe "Design ui_* components", type: :integration do
     it "raises when a required local is omitted (ui/tag needs label:)" do
       # _tag.html.erb declares `locals: (label:, ...)` — label: is required, so
       # rendering without it must raise rather than render an empty tag.
-      expect { render_partial("ui/tag") }.to raise_error(ArgumentError)
+      # Rails 8.1 wraps the ArgumentError in ActionView::Template::Error;
+      # earlier versions raise it bare. Check the root error either way.
+      expect { render_partial("ui/tag") }.to raise_error do |error|
+        root = error.is_a?(ActionView::Template::Error) ? error.cause : error
+        expect(root).to be_a(ArgumentError)
+        expect(root.message).to include("label")
+      end
     end
 
     it "renders ui/tag when the required local is supplied" do

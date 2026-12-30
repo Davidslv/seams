@@ -215,7 +215,7 @@ RSpec.describe "rails new integration", type: :integration_full do
     # User any more, and the Notifiable concern is wired onto
     # Auth::Identity below via an initializer (Pattern A from the
     # notifications engine README).
-    %w[install core auth accounts notifications billing teams admin].each { |g| generate(g) }
+    %w[install core auth accounts notifications billing teams admin design].each { |g| generate(g) }
 
     # Wave 11 PII encryption requires keys at host boot. Real hosts
     # run `bin/rails db:encryption:init` once and store the keys in
@@ -228,8 +228,9 @@ RSpec.describe "rails new integration", type: :integration_full do
     # broader scope catches Zeitwerk inflector regressions, missing
     # ApplicationMailer in the dummy app, and bad require_relative
     # paths in 3-level-deep specs — three bug classes that previously
-    # slipped past CI because we only exercised spec/runtime.
-    %w[core auth accounts notifications billing teams admin].each do |engine|
+    # slipped past CI because we only exercised spec/runtime. design was
+    # missing from this list, which let #182 ship five failing specs.
+    %w[core auth accounts notifications billing teams admin design].each do |engine|
       spec_dir = File.join(host_path, "engines", engine, "spec")
       next if Dir.glob("#{spec_dir}/**/*_spec.rb").empty?
 

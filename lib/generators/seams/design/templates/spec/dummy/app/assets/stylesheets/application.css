@@ -1,0 +1,2 @@
+/* Stand-in for the host's application stylesheet, so the guide layout's
+   stylesheet_link_tag "application" resolves in the dummy app. */

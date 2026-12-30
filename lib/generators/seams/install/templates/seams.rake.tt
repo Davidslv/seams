@@ -13,8 +13,9 @@ namespace :seams do
   task :test, [:engine] => :environment do |_t, args|
     name = args[:engine] or abort("Usage: rake seams:test[billing]")
     abort("Invalid engine name: #{name.inspect}") unless ENGINE_NAME_PATTERN.match?(name)
-    # Array form: no shell interpolation, no injection.
-    sh "bundle", "exec", "rspec", "engines/#{name}/spec"
+    # Array form: no shell interpolation, no injection. --default-path makes
+    # `require "rails_helper"` load the engine's dummy app, not the host's.
+    sh "bundle", "exec", "rspec", "--default-path", "engines/#{name}/spec", "engines/#{name}/spec"
   end
 
   desc "Run RuboCop for a single engine: rake seams:quality[billing]"

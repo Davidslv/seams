@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+# The design engine's dummy app. Mirrors the host: the engine is mounted, and
+# the dev/test-only living gallery is a plain route, because the engine is
+# non-isolated and Design::GuideController sits on the app's controller path.
+Rails.application.routes.draw do
+  mount Design::Engine, at: "/design"
+
+  if Rails.env.local?
+    get "design/guide" => "design/guide#index", as: :design_guide
+  end
+end
