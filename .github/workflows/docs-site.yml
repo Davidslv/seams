@@ -5,7 +5,7 @@ name: Docs site
 #
 # Requires Pages to be enabled with "GitHub Actions" as the source
 # (Settings → Pages). The site is served at
-# https://davidslv.github.io/seams/ and the API at /seams/api/.
+# https://davidslv.uk/seams/ and the API at /seams/api/.
 
 on:
   push:

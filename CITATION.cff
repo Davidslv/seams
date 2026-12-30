@@ -8,7 +8,7 @@ authors:
     family-names: Silva
     email: davidslv.london@gmail.com
 repository-code: "https://github.com/Davidslv/seams"
-url: "https://davidslv.github.io/seams/"
+url: "https://davidslv.uk/seams/"
 abstract: >-
   A CLI framework that generates modular Rails engines. Seams gives a
   Rails application the architectural benefits of microservices — clear

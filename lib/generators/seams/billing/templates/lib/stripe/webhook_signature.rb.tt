@@ -10,7 +10,7 @@ module Billing
     # Stripe maintains the verification logic — HMAC-SHA256 over
     # `<timestamp>.<payload>`, 5-minute tolerance window, multiple
     # v1= entries for key rotation, constant-time comparison. We used
-    # to reimplement this against https://docs.stripe.com/webhooks/signatures
+    # to reimplement this against https://docs.stripe.com/webhooks#verify-events
     # in a hand-rolled HMAC module; that decision was reversed in
     # 2026-05 because Stripe ships breaking changes to the signing
     # scheme over time and the gem tracks them as a first-class

@@ -53,7 +53,7 @@ RSpec.describe "Phase 3 integration", type: :integration do
       docs.stripe.com/api/subscriptions/create
       docs.stripe.com/api/subscriptions/cancel
       docs.stripe.com/api/subscriptions/retrieve
-      docs.stripe.com/webhooks/signatures
+      docs.stripe.com/webhooks#verify-events
     ].each do |url|
       expect(gateway).to include(url), "expected gateway to cite #{url}"
     end

@@ -28,7 +28,7 @@ module Billing
     #   GET    /v1/invoices/{id}               https://docs.stripe.com/api/invoices/retrieve
     #   POST   /v1/checkout/sessions           https://docs.stripe.com/api/checkout/sessions/create
     #   POST   /v1/billing_portal/sessions     https://docs.stripe.com/api/customer_portal/sessions/create
-    #   Webhook signature                      https://docs.stripe.com/webhooks/signatures
+    #   Webhook signature                      https://docs.stripe.com/webhooks#verify-events
     class Stripe < Abstract
       def initialize(client: nil)
         super()
@@ -109,7 +109,7 @@ module Billing
         { id: session["id"], url: session["url"] }
       end
 
-      # https://docs.stripe.com/webhooks/signatures
+      # https://docs.stripe.com/webhooks#verify-events
       # Verifies the Stripe-Signature header against `secret` via the
       # official Stripe::Webhook helper. Raises Billing::WebhookError
       # on any failure (no header / signature mismatch / timestamp

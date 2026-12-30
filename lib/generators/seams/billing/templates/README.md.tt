@@ -321,7 +321,7 @@ method:
 | `GET  /v1/invoices/:id`           | https://docs.stripe.com/api/invoices/retrieve                        |
 | `POST /v1/checkout/sessions`      | https://docs.stripe.com/api/checkout/sessions/create                 |
 | `POST /v1/billing_portal/sessions`| https://docs.stripe.com/api/customer_portal/sessions/create          |
-| Webhook signature verification    | https://docs.stripe.com/webhooks/signatures                          |
+| Webhook signature verification    | https://docs.stripe.com/webhooks#verify-events                       |
 
 ## Verifying the Stripe Checkout flow against test mode
 

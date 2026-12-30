@@ -160,7 +160,7 @@ RSpec.describe Seams::Generators::BillingGenerator do
         docs.stripe.com/api/subscriptions/retrieve
         docs.stripe.com/api/checkout/sessions/create
         docs.stripe.com/api/customer_portal/sessions/create
-        docs.stripe.com/webhooks/signatures
+        docs.stripe.com/webhooks#verify-events
       ]
     end
 

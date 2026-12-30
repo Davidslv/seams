@@ -140,7 +140,7 @@ facade over `Stripe::StripeClient` (URLs cited inline in the source):
 | `client.v1.invoices.retrieve` | https://docs.stripe.com/api/invoices/retrieve |
 | `client.v1.checkout.sessions.create` | https://docs.stripe.com/api/checkout/sessions/create |
 | `client.v1.billing_portal.sessions.create` | https://docs.stripe.com/api/customer_portal/sessions/create |
-| `Stripe::Webhook.construct_event` | https://docs.stripe.com/webhooks/signatures |
+| `Stripe::Webhook.construct_event` | https://docs.stripe.com/webhooks#verify-events |
 
 Every `Stripe::StripeError` is re-raised as `Billing::GatewayError`.
 Webhook handlers read the post-2025-03-31.basil payload shapes
