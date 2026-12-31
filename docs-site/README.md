@@ -24,5 +24,5 @@ Pages (see `.github/workflows/docs-site.yml`).
 
 ## Why a `base` of `/seams`
 
-The site is served from `https://davidslv.github.io/seams/` (a project
+The site is served from `https://davidslv.uk/seams/` (a project
 Pages site), so `astro.config.mjs` sets `base: "/seams"`.

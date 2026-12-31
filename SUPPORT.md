@@ -7,7 +7,7 @@ Thanks for using Seams. Here is where to go, depending on what you need.
 1. Read the [README](README.md) — the quick start and the engine list cover the common cases.
 2. Read the [Getting Started guide](doc/tutorials/GETTING_STARTED.md) and the
    [Tutorial](doc/tutorials/TUTORIAL.md), or browse the
-   [documentation site](https://davidslv.github.io/seams/).
+   [documentation site](https://davidslv.uk/seams/).
 3. Search [existing issues](https://github.com/Davidslv/seams/issues?q=).
 4. If you still need help, open an issue using the question route in the
    issue chooser rather than a blank issue.

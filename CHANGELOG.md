@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   been already initialized".
 - The integration suite now runs the design engine's specs. It skipped
   them before, which is how #182 shipped.
+- Docs: links that redirected or broke now point at their final URLs.
+  The Stripe webhook signature docs moved to `docs.stripe.com/webhooks`,
+  the Mailgun send-message page moved, and the last `davidslv.github.io`
+  links now use `davidslv.uk/seams`. The stale `.lycheeignore` entry for
+  the old Pages URL is gone.
 
 ## [0.2.1] — 2026-09-28
 

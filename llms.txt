@@ -24,7 +24,7 @@ Key facts for machine readers:
 
 ## Documentation
 
-- [Documentation site](https://davidslv.github.io/seams/): all guides, searchable, grouped by Diátaxis.
+- [Documentation site](https://davidslv.uk/seams/): all guides, searchable, grouped by Diátaxis.
 - [README](https://github.com/Davidslv/seams/blob/main/README.md): overview, quick start, the engine list.
 - [Getting Started](https://github.com/Davidslv/seams/blob/main/doc/tutorials/GETTING_STARTED.md): from `bundle install` to a booting host.
 - [Tutorial](https://github.com/Davidslv/seams/blob/main/doc/tutorials/TUTORIAL.md): a longer guided build.

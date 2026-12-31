@@ -50,7 +50,7 @@ Subclass the abstract base in your host application (typically under
 require "notifications/adapters/abstract"
 
 class MailgunAdapter < Notifications::Adapters::Abstract
-  # Docs: https://documentation.mailgun.com/docs/mailgun/api-reference/sending-messages/
+  # Docs: https://documentation.mailgun.com/docs/mailgun/api-reference/send/mailgun/messages
   # Required params: from, to, subject, text or html.
   def deliver(notification:)
     response = mailgun.send_message(domain,
