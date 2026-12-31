@@ -25,7 +25,8 @@ RSpec.describe "Design engine boot", type: :integration do
     it "is NON-isolated (no isolated namespace)" do
       # An isolated engine sets Engine.isolated? true and scopes its helpers /
       # routes. The design engine must NOT — its partials + helpers are host-wide.
-      expect(Design::Engine.isolated?).to be(false)
+      # A non-isolated engine returns nil here, not false.
+      expect(Design::Engine.isolated?).to be_falsey
     end
   end
 

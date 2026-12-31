@@ -8,8 +8,12 @@ host has its own `spec/` for end-to-end and host-only tests.
 ```bash
 bin/seams test billing
 # or
-bundle exec rspec engines/billing/spec
+bundle exec rspec --default-path engines/billing/spec engines/billing/spec
 ```
+
+Pass `--default-path`. Without it, `require "rails_helper"` in an engine
+spec loads the host's `spec/rails_helper.rb`, and the engine's dummy app
+raises "Application has been already initialized".
 
 ## Run everything in parallel via CI
 
@@ -33,7 +37,7 @@ test_engine:
     matrix:
       engine: ${{ fromJson(needs.discover.outputs.engines) }}
   steps:
-    - run: bundle exec rspec engines/${{ matrix.engine }}/spec
+    - run: bundle exec rspec --default-path engines/${{ matrix.engine }}/spec engines/${{ matrix.engine }}/spec
 ```
 
 Engines run in parallel. Failure in one doesn't cancel the others

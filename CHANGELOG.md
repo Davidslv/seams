@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Design engine: five generated specs failed in a fresh Rails 8.1.4 host
+  (#182). The strict-locals spec now checks the cause of the
+  `ActionView::Template::Error` Rails 8.1 raises. The boot spec accepts
+  `nil` from `isolated?`. The form builder spec compares the escaped error
+  message. The engine's dummy app now draws the `design/guide` route and
+  ships stand-ins for the `tailwind` and `application` stylesheets, so
+  the guide spec runs without the host.
+- `rake seams:test[engine]` and `seams:test:changed` pass
+  `--default-path`, like the generated CI. Without it an engine spec
+  loaded the host's `rails_helper.rb` and failed with "Application has
+  been already initialized".
+- The integration suite now runs the design engine's specs. It skipped
+  them before, which is how #182 shipped.
+
 ## [0.2.1] — 2026-09-28
 
 ### Added

@@ -41,6 +41,20 @@ RSpec.describe Seams::CLI::TestChanged do
       expect(io.string).to include("All affected engine specs passed.")
     end
 
+    # #182: same --default-path the generated CI and seams:audit pass, so
+    # `require "rails_helper"` loads the engine's dummy app, not the host's.
+    it "runs each engine's specs with that engine's spec dir as --default-path" do
+      FileUtils.mkdir_p(File.join(engines_root, "billing", "spec"))
+      File.write(File.join(engines_root, "billing", "spec", "noop_spec.rb"), "")
+      spec_dir = File.join(engines_root, "billing", "spec")
+
+      allow(cli).to receive_messages(changed_engines: %w[billing], system: true)
+      cli.call
+
+      expect(cli).to have_received(:system)
+        .with("bundle", "exec", "rspec", "--default-path", spec_dir, spec_dir)
+    end
+
     it "returns false and lists failed engines when a spec run fails" do
       %w[billing teams].each do |name|
         FileUtils.mkdir_p(File.join(engines_root, name, "spec"))
@@ -48,7 +62,9 @@ RSpec.describe Seams::CLI::TestChanged do
       end
 
       allow(cli).to receive(:changed_engines).and_return(%w[billing teams])
-      allow(cli).to receive(:system).with("bundle", "exec", "rspec", anything) { |*_, dir| dir.include?("billing") }
+      allow(cli).to receive(:system).with("bundle", "exec", "rspec", "--default-path", anything, anything) do |*_, dir|
+        dir.include?("billing")
+      end
 
       expect(cli.call).to be(false)
       expect(io.string).to include("Failed engines: teams")

@@ -88,7 +88,8 @@ RSpec.describe "Design::FormBuilder", type: :integration do
       error_id = html[/<p[^>]*class="hint"[^>]*id="([^"]+)"/, 1]
       expect(error_id).to end_with("-error")
       expect(html).to include(%(aria-describedby="#{error_id}"))
-      expect(html).to include(model.errors[:title].first)
+      # The message is rendered HTML-escaped ("can&#39;t be blank").
+      expect(html).to include(ERB::Util.html_escape(model.errors[:title].first))
       # in the error state the hint is suppressed, so describedby points at the
       # error rather than the hint
       expect(html).not_to include("Shown everywhere.")

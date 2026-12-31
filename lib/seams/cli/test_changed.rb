@@ -99,8 +99,10 @@ module Seams
         spec_dir = File.join(@engines_root, name, "spec")
         return true if Dir.glob(File.join(spec_dir, "**", "*_spec.rb")).empty?
 
-        @output.puts("=== bundle exec rspec #{spec_dir} ===")
-        system("bundle", "exec", "rspec", spec_dir)
+        # --default-path makes `require "rails_helper"` load the engine's
+        # dummy app, not the host's (#182).
+        @output.puts("=== bundle exec rspec --default-path #{spec_dir} #{spec_dir} ===")
+        system("bundle", "exec", "rspec", "--default-path", spec_dir, spec_dir)
       end
 
       def git_available?

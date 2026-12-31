@@ -1,0 +1,3 @@
+/* Stand-in for the host's compiled Tailwind build, so the guide layout's
+   stylesheet_link_tag "tailwind" resolves in the dummy app. The guide spec
+   checks markup, not styles. */

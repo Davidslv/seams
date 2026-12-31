@@ -263,6 +263,13 @@ RSpec.describe Seams::Generators::DesignGenerator do
   end
 
   describe "form builder spec" do
+    # #182: the error message renders HTML-escaped (can&#39;t be blank).
+    it "compares the error message in its escaped form" do
+      assert_file "engines/design/spec/runtime/form_builder_spec.rb" do |content|
+        expect(content).to include("ERB::Util.html_escape(model.errors[:title].first)")
+      end
+    end
+
     it "ships the runtime FormBuilder spec covering the default builder + error aria", :aggregate_failures do
       assert_file "engines/design/spec/runtime/form_builder_spec.rb" do |content|
         expect(content).to include("Design::FormBuilder")
@@ -299,6 +306,23 @@ RSpec.describe Seams::Generators::DesignGenerator do
       end
     end
 
+    # #182: the guide request spec runs inside the engine's dummy app, which
+    # has no host routes. The dummy must draw the same route the host does.
+    it "draws the guide route into the engine's dummy app", :aggregate_failures do
+      assert_file "engines/design/spec/dummy/config/routes.rb" do |content|
+        expect(content).to include('mount Design::Engine, at: "/design"')
+        expect(content).to include('get "design/guide" => "design/guide#index"')
+      end
+    end
+
+    # #182: the guide layout links the "tailwind" and "application" builds.
+    # The dummy can't see the host's compiled CSS, so Propshaft raised
+    # MissingAssetError. The dummy ships empty stand-ins for both.
+    it "gives the dummy app the stylesheets the guide layout links", :aggregate_failures do
+      assert_file "engines/design/spec/dummy/app/assets/builds/tailwind.css"
+      assert_file "engines/design/spec/dummy/app/assets/stylesheets/application.css"
+    end
+
     it "draws the dev/test-only guide route into the HOST routes", :aggregate_failures do
       expect(host("config/routes.rb")).to include("Rails.env.local?")
       expect(host("config/routes.rb")).to include('get "design/guide" => "design/guide#index"')
@@ -325,7 +349,11 @@ RSpec.describe Seams::Generators::DesignGenerator do
     it "ships the strict-locals contract + render smoke spec", :aggregate_failures do
       assert_file "engines/design/spec/runtime/ui_components_spec.rb" do |content|
         expect(content).to include("the strict-locals contract")
-        expect(content).to include("raise_error(ArgumentError)")
+        # #182: Rails 8.1 wraps the strict-locals ArgumentError in an
+        # ActionView::Template::Error, so the spec checks the cause.
+        expect(content).not_to include("raise_error(ArgumentError)")
+        expect(content).to include("error.cause")
+        expect(content).to include("be_a(ArgumentError)")
         expect(content).to include("Design.component_names")
       end
     end
@@ -463,6 +491,14 @@ RSpec.describe Seams::Generators::DesignGenerator do
           "ActionController::Base.helpers",
           "Design::FormBuilder"
         ].each { |needle| expect(content).to include(needle) }
+      end
+    end
+
+    # #182: Engine.isolated? is nil, not false, on a non-isolated engine.
+    it "accepts nil from isolated? on the non-isolated engine", :aggregate_failures do
+      assert_file "engines/design/spec/runtime/design_boot_spec.rb" do |content|
+        expect(content).to include("Design::Engine.isolated?).to be_falsey")
+        expect(content).not_to include("isolated?).to be(false)")
       end
     end
   end

@@ -339,6 +339,16 @@ RSpec.describe Seams::Generators::InstallGenerator do
       end
     end
 
+    # #182: without --default-path, `require "rails_helper"` in an engine
+    # spec resolves to the host's spec/rails_helper.rb and the dummy app
+    # raises "Application has been already initialized".
+    it "runs seams:test[engine] with the engine's spec dir as --default-path" do
+      assert_file "lib/tasks/seams.rake" do |content|
+        task = content[/task :test, \[:engine\].*?^  end/m]
+        expect(task).to include("\"--default-path\", \"engines/\#{name}/spec\"")
+      end
+    end
+
     it "keeps the existing per-engine seams:test[engine] + seams:quality[engine] tasks" do
       assert_file "lib/tasks/seams.rake" do |content|
         expect(content).to include("task :test, [:engine]")

@@ -343,6 +343,20 @@ module Seams
                  engine_path("spec/runtime/guide_spec.rb")
       end
 
+      # The guide request spec runs inside the engine's dummy app, which has
+      # none of the host's routes or compiled CSS (#182). Give the dummy the
+      # same guide route the host gets, plus empty stand-ins for the two
+      # stylesheets the guide layout links, so Propshaft can resolve them.
+      # force: true because the base scaffold already wrote a routes.rb that
+      # only mounts the engine.
+      def wire_dummy_app
+        template "spec/dummy/config/routes.rb.tt", engine_path("spec/dummy/config/routes.rb"), force: true
+        copy_file "spec/dummy/app/assets/builds/tailwind.css",
+                  engine_path("spec/dummy/app/assets/builds/tailwind.css")
+        copy_file "spec/dummy/app/assets/stylesheets/application.css",
+                  engine_path("spec/dummy/app/assets/stylesheets/application.css")
+      end
+
       def overwrite_readme
         template "README.md.tt", engine_path("README.md"), force: true
       end
